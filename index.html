@@ -54,8 +54,8 @@
             overflow: hidden;
         }
 
-        /* Updated map background to match Voyager tiles */
-        #map { width: 100%; height: 100%; background: #aaaaaa; }
+        /* Map background matches Esri terrain ocean colour while tiles load */
+        #map { width: 100%; height: 100%; background: #9fd4d2; }
 
         .vignette-overlay {
             position: absolute; top: 0; left: 0; right: 0; bottom: 0;
@@ -593,9 +593,11 @@
                 minZoom: 4, maxZoom: 6
             }).setView([-27.0, 133.0], 4.5);
             
-            // USING VOYAGER TILESET FOR BETTER LAND/SEA CONTRAST
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap', subdomains: 'abcd'
+            // ESRI WORLD TERRAIN BASE: no labels, no API key, strong land/sea contrast
+            // (CARTO basemaps now require an API key and return "API KEY REQUIRED" tiles)
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Source: USGS, Esri, TANA, DeLorme, and NPS',
+                maxNativeZoom: 9
             }).addTo(map);
 
             setTimeout(() => { map.invalidateSize(); }, 200);
